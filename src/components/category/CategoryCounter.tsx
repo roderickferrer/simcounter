@@ -1,9 +1,14 @@
 
 import { Minus } from 'lucide-react';
 import { Plus } from 'lucide-react';
+import type {Category} from "@/types/category"
 
-/* Ako nagsolve nito hahaha */
-export default function CategoryCounter ({ selectedCategory, onUpdateCount }) {
+type Props = {
+  selectedCategory: Category,
+  onUpdateCount: (count: number) => void
+}
+
+export default function CategoryCounter ({ selectedCategory, onUpdateCount } : Props) {
     const counter = selectedCategory?.count;
 
     const handleMinus = () => {

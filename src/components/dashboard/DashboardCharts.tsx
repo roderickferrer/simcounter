@@ -18,7 +18,13 @@ const chartConfig = {
   },
 } satisfies ChartConfig
 
-export default function DashboardCharts({ categories }) {
+import type {Category} from "@/types/category"
+
+type Props = {
+  categories: Category[]
+}
+
+export default function DashboardCharts({ categories }: Props) {
 const months = [
   { month: "January", count: 0 },
   { month: "February", count: 0 },

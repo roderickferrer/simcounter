@@ -11,20 +11,18 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { useState } from "react"
 
-export function NewCategoryDialog({ onSave }) {
-  //tatangapin natin yung props na galing sa parent.
+type Props = {
+  onSave: (category: string) => void
+}
+
+export function NewCategoryDialog({ onSave }: Props) {
   const [category, setCategory] = useState("")
 
-  /* ibig sabihin dito is isave mo yung form input sa category
-    bale ipapasa mo sa onSave yung nafill up tapos ipapasa niya sa parent
-  */
   const saveCategory = () => {
     console.log("CHILD saved: " + category)
-
     onSave(category)
     setCategory("")
   }
-  /*  localStorage.setItem("title", JSON.stringify(category)); */
 
   return (
     <form

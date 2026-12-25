@@ -8,7 +8,7 @@ import {
   ChartTooltipContent,
   type ChartConfig,
 } from "@/components/ui/chart"
-
+import type {Category} from "@/types/category"
 const weekDays = [
   { day: "Monday" },
   { day: "Tuesday" },
@@ -26,7 +26,12 @@ const chartConfig = {
   },
 } satisfies ChartConfig
 
-export default function CategoryChart({ selectedCategory }) {
+
+type Props = {
+  selectedCategory: Category
+}
+
+export default function CategoryChart({ selectedCategory } : Props) {
   const currentDate = new Date()
 
   const startOfWeek = new Date(currentDate)
@@ -55,7 +60,7 @@ export default function CategoryChart({ selectedCategory }) {
         } else {
           return false
         }
-      }) ?? 0
+      })
     return { day: day, count: count?.count ?? 0 }
   })
   console.log(chartData)

@@ -9,7 +9,13 @@ import {
 } from "@/components/ui/alert-dialog"
 import { Button } from "@base-ui/react"
 
-export default function DeleteConfirmDialog({ id, title, onDelete }) {
+type Props = {
+  id: string,
+  title: string,
+  onDelete: (onDelete: string) => void
+}
+
+export default function DeleteConfirmDialog({ id, title, onDelete }: Props) {
 
    const deleteCategory = () => {
      onDelete(id)

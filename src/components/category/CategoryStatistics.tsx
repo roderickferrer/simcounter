@@ -1,6 +1,10 @@
+import type {Category} from "@/types/category"
 
+type Props = {
+  selectedCategory: Category
+}
 
-export default function CategoryStatistics ({ selectedCategory }) {
+export default function CategoryStatistics ({ selectedCategory }: Props) {
 
   /* This week */
   // getting the current date ng device mo

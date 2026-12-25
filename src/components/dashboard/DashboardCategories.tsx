@@ -6,11 +6,19 @@ import { NewCategoryDialog } from "../category/NewCategoryDialog"
 import { AlertDialog, AlertDialogTrigger } from "@/components/ui/alert-dialog"
 import DeleteConfirmDialog from "../shared/DeleteConfirmDialog"
 import { useNavigate } from "react-router-dom"
+import type { Dispatch, SetStateAction } from "react"
+import type {Category} from "@/types/category"
 
-export default function DashboardCategories({categories, setCategories}) {
+
+type Props = {
+  categories: Category[],
+  setCategories: Dispatch<SetStateAction<Category[]>>
+}
+
+export default function DashboardCategories({categories, setCategories}: Props) {
 
   //Add Category
-  const handleAddCategory = (title) => {
+  const handleAddCategory = (title: string) => {
     console.log("PARENT saved: " + title)
     const newCategory = {
       id: crypto.randomUUID(),
@@ -28,7 +36,7 @@ export default function DashboardCategories({categories, setCategories}) {
   }
 
   //Delete Category
-  const handleDeleteCategory = (id) => {
+  const handleDeleteCategory = (id: string) => {
     const updatedCategoryItem = categories.filter(
       (category) => category.id !== id
     )
